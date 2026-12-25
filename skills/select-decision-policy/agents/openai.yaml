@@ -1,0 +1,4 @@
+interface:
+  display_name: "Decision Policy"
+  short_description: "Choose cutoffs and actions under capacity limits"
+  default_prompt: "Use $select-decision-policy to compare thresholds under our review budget and error costs."

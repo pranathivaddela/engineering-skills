@@ -1,0 +1,4 @@
+interface:
+  display_name: "LLM Release Evaluation"
+  short_description: "Compare prompt and model releases on matched tasks"
+  default_prompt: "Use $llm-release-eval to check whether this candidate is ready for a limited rollout."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "ML Retraining"
+  short_description: "Set refresh cadence and evidence for promotion"
+  default_prompt: "Use $design-ml-retraining to test whether fresher training data justifies automatic updates."

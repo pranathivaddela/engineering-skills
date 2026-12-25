@@ -1,0 +1,25 @@
+---
+name: design-ml-retraining
+description: Determine whether and how to refresh an existing production model. Use for retraining cadence, incremental learning, label feedback loops, training automation, and evidence gates for model promotion.
+---
+
+# Design ML retraining
+
+Treat a refresh as a candidate release. First determine whether fresh data would improve decisions under the current deployment conditions and whether team capacity, label latency, and correction time make the refresh worthwhile.
+
+## Establish why and how often to refresh
+
+1. Inspect the deployed registry entry, training schedule, data and label timestamps, relevant incidents, and version history. Distinguish a data refresh from a feature, architecture, policy, or label-definition change. Check whether a source or serving fault, changed eligibility, or review capacity could explain the observed loss and be fixed directly.
+2. Run a rolling-origin comparison where feasible. Score each later evaluation window with candidates trained on data available at different prior cutoffs. Use the incumbent artifact if its training cutoff predates the window, or replay its training recipe at the baseline cutoff. Hold labeling rules, evaluation rows, and decision policy constant unless testing a deliberate change. When isolating data age, compare equal-size windows or report the impact of changing training volume. Measure value lost as the model ages and how much a fresher candidate recovers. Report per-window uncertainty, sample sizes and material slice regressions. Include recurring or rare regimes that a short recent window would forget.
+3. Compare tolerable staleness to time from event → usable label → training → evaluation → rollout. If that loop is longer than the change you want to catch, faster jobs will rarely help. Consider a feature available at the required timescale, a scoped policy response, or better label collection where supported. Compare avoided decision loss with compute, labeling, engineering, and on-call costs. Favor a controllable fixed schedule when it meets the need. A sustained input shift can enqueue a bounded candidate evaluation if historical windows show it predicts actionable loss.
+
+## Preserve the ability to reproduce and stop
+
+- Use a full refit when you can afford it and need to incorporate revised data, features, or architecture. Consider incremental training when refits miss the time or cost budget and the model supports it. Record parent checkpoints, consumed data intervals, and update order. Reprocess safely after partial jobs without applying a batch twice. Validate against a clean refit and historical slices where possible. Define when to reset a checkpoint after bad labels, removal requests, or accumulation of regressions.
+- Version data as-of cutoffs and partition identities, label and feature definitions, code, config, runtime, and resulting artifacts. Freeze evaluation inputs and record the incumbent and candidate IDs. Keep job triggers independent of promotion. Track how many candidates have used each evaluation window. Use fresh mature windows for final confirmation and account for repeated promotion tests. Repeatedly tuning against the same frozen gate can select noise. Retain the lineage allowed by the project's data handling rules and document anything lost when source retention prevents replay.
+- Trace how actions change which labels exist. Compare independently observed outcomes or use an authorized, safe observation design with logged action, eligible population and selection probabilities where relevant. If actions excluded a cohort, historical outcomes from the served cohort cannot establish safety for the excluded one. Add a coverage gate, or limit the promotion claim to the supported population. Check anomalous label batches before they can train or promote a release.
+- Require data and contract checks, paired comparison against the incumbent on mature data, material slice and service budget gates, and an owned rollout with rollback conditions. If multiple training runs can finish out of order, guard the promotion against a changed incumbent or superseded input cutoff and re-evaluate as needed. Shadow comparison can validate operational parity. When the candidate materially changes actions, use randomized exposure or another justified comparison to estimate the effect on mature outcomes. Keep the current model if the evidence threshold is unmet.
+
+A warranty review model learns only from claims sent to a human queue. An hourly refresh on those labels would learn the queue's own selection policy faster and ignore auto-approved claims. First measure label coverage by action and sample independent claim reviews if authorized. Compare weekly and monthly replay results on mature outcomes before increasing the cadence.
+
+Deliver the proposed refresh mode and cadence, evidence or open dependency, selection and acceptance gates, and owners for data, promotion, and rollback. Specify when to defer, keep the incumbent, or revisit the policy after results mature.

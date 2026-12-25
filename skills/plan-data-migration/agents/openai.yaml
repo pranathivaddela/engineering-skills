@@ -1,0 +1,4 @@
+interface:
+  display_name: "Live Data Migration"
+  short_description: "Plan mixed versions, backfill, cutover and recovery"
+  default_prompt: "Use $plan-data-migration to review this migration and identify the last safe rollback point."

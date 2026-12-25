@@ -1,0 +1,4 @@
+interface:
+  display_name: "ML Investment Review"
+  short_description: "Bound the upside and test whether ML is viable"
+  default_prompt: "Use $scope-ml-investment to compare a simple rule, a vendor and a custom model for this workflow."

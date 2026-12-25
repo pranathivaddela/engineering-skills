@@ -1,0 +1,4 @@
+interface:
+  display_name: "Data Correctness"
+  short_description: "Find races and ambiguous writes with failure histories"
+  default_prompt: "Use $review-data-correctness to trace concurrent retries and show how to preserve the invariant."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "LLM Serving Tradeoffs"
+  short_description: "Compare useful throughput and cost per accepted task"
+  default_prompt: "Use $llm-serving-tradeoffs to compare serving options at the required quality and latency."

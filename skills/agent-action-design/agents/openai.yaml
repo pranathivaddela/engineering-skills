@@ -1,0 +1,4 @@
+interface:
+  display_name: "Agent Action Design"
+  short_description: "Design authorized actions and safe recovery"
+  default_prompt: "Use $agent-action-design to review how this tool handles approval, timeouts and retries."

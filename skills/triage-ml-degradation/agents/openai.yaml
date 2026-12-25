@@ -1,0 +1,4 @@
+interface:
+  display_name: "ML Incident Triage"
+  short_description: "Isolate production model failures with delayed labels"
+  default_prompt: "Use $triage-ml-degradation to trace this quality drop and identify a reversible mitigation."

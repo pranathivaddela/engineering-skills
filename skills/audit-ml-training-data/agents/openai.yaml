@@ -1,0 +1,4 @@
+interface:
+  display_name: "ML Data Audit"
+  short_description: "Check label coverage, split validity and leakage"
+  default_prompt: "Use $audit-ml-training-data to trace one training row back to what was known at prediction time."

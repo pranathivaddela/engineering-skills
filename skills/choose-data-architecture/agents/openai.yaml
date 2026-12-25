@@ -1,0 +1,4 @@
+interface:
+  display_name: "Data Architecture"
+  short_description: "Choose a store or index from workload evidence"
+  default_prompt: "Use $choose-data-architecture to compare our current store with a proposed read model under peak load."

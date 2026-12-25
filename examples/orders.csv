@@ -1,0 +1,5 @@
+period,id,score,label
+morning,b,0.8,1
+morning,a,0.8,0
+morning,c,0.7,1
+evening,d,0.1,0

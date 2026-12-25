@@ -1,0 +1,4 @@
+interface:
+  display_name: "Model Error Analysis"
+  short_description: "Isolate offline regressions with paired evidence"
+  default_prompt: "Use $diagnose-model-errors to identify which cases drive this validation change and propose a discriminating test."

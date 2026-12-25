@@ -1,0 +1,4 @@
+interface:
+  display_name: "RAG Failure Triage"
+  short_description: "Trace missing evidence and incorrect citations"
+  default_prompt: "Use $rag-failure-triage to find where the correct revision disappeared from this answer."

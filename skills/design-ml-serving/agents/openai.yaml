@@ -1,0 +1,4 @@
+interface:
+  display_name: "ML Serving Design"
+  short_description: "Choose prediction timing, deployment and fallback"
+  default_prompt: "Use $design-ml-serving to compare batch and online scoring given our freshness constraints."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Stream Processing"
+  short_description: "Design replay, ordering and late-event handling"
+  default_prompt: "Use $design-stream-processing to test how this consumer handles late events and duplicate deliveries."

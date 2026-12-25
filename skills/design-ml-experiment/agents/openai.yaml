@@ -1,0 +1,4 @@
+interface:
+  display_name: "ML Experiment Design"
+  short_description: "Test product impact under real exposure constraints"
+  default_prompt: "Use $design-ml-experiment to review our assignment unit, outcome window and rollout rule."
